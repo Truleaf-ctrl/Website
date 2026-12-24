@@ -98,7 +98,7 @@ export default function Blog() {
       used += catW[k] + PILL_GAP;
       k += 1;
     }
-    setFitCount(Math.max(k, 1));
+    setFitCount(k);
   };
   useLayoutEffect(() => {
     recompute();
@@ -110,6 +110,13 @@ export default function Blog() {
     return () => ro.disconnect();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [measureKey, narrow, posts.length, query]);
+  // safety net: if the real row is still wider than its box after painting, drop one more pill into "More"
+  useLayoutEffect(() => {
+    const box = pillsRef.current;
+    if (!box || box.scrollWidth <= box.clientWidth + 1) return;
+    const shown = fitCount == null ? categories.length : fitCount;
+    if (shown > 0) setFitCount(shown - 1);
+  });
   const visibleCategories = useMemo(() => {
     const max = fitCount == null ? categories.length : fitCount;
     if (categories.length <= max) return categories;
