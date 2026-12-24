@@ -27,7 +27,9 @@ export default function Blog() {
   const [posts, setPosts] = useState([]);
   const [searchParams, setSearchParams] = useSearchParams();
   const query = searchParams.get('q') || '';
-  const activeCategory = searchParams.get('category') || '';
+  // several categories can be on at once (?category=A&category=B): an article shows if it is in any of them
+  const activeCats = searchParams.getAll('category').filter(Boolean);
+  const activeCategory = activeCats.join(', ');
 
   // Categories are managed in Sanity ("Blog category"): the admin adds, renames, reorders or hides them there.
   const [managed, setManaged] = useState(null);
@@ -101,10 +103,13 @@ export default function Blog() {
     if (narrow || categories.length <= max) return categories;
     const head = categories.slice(0, max);
     // a category picked from the menu takes the last visible slot so the selection is never hidden
-    if (activeCategory && categories.includes(activeCategory) && !head.includes(activeCategory)) {
-      head[max - 1] = activeCategory;
-    }
+    // selected categories hidden in the menu take the last visible slots so a selection is never hidden
+    const hidden = activeCats.filter((c) => categories.includes(c) && !head.includes(c));
+    hidden.slice(0, Math.max(max - 1, 0)).forEach((c, i) => {
+      head[max - 1 - i] = c;
+    });
     return head;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [categories, narrow, activeCategory, fitCount]);
   const moreCategories = categories.filter((c) => !visibleCategories.includes(c));
 
@@ -124,7 +129,8 @@ export default function Blog() {
   }, [searchMatches]);
 
   const filtered = useMemo(
-    () => (activeCategory ? searchMatches.filter((p) => p.category === activeCategory) : searchMatches),
+    () => (activeCats.length ? searchMatches.filter((p) => activeCats.includes(p.category)) : searchMatches),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
     [searchMatches, activeCategory]
   );
 
@@ -140,11 +146,19 @@ export default function Blog() {
     else next.delete(key);
     setSearchParams(next, { replace: key === 'q' });
   };
+  const toggleCategory = (c) => {
+    const next = new URLSearchParams(searchParams);
+    next.delete('page');
+    next.delete('category');
+    (activeCats.includes(c) ? activeCats.filter((x) => x !== c) : [...activeCats, c]).forEach((x) => next.append('category', x));
+    setSearchParams(next);
+  };
+  const clearCategories = () => setFilter('category', '');
   const hasFilter = Boolean(query || activeCategory);
   const clearAll = () => setSearchParams(new URLSearchParams(), { replace: true });
   const searchInput = useRef(null);
   // name what is actually applied: a search alone isn't a "filter"
-  const clearLabel = query && activeCategory ? 'Clear all' : query ? 'Clear search' : 'Clear category';
+  const clearLabel = query && activeCategory ? 'Clear all' : query ? 'Clear search' : activeCats.length > 1 ? 'Clear categories' : 'Clear category';
   const resultText = hasFilter
     ? `${filtered.length} ${filtered.length === 1 ? 'article' : 'articles'}` +
       (query ? ` for “${query}”` : '') +
@@ -235,13 +249,13 @@ export default function Blog() {
                 type="button"
                 className={`blog-pill${activeCategory ? '' : ' is-active'}`}
                 aria-pressed={!activeCategory}
-                onClick={() => setFilter('category', '')}
+                onClick={clearCategories}
               >
                 All <span className="blog-pill__count">{searchMatches.length}</span>
               </button>
               {visibleCategories.map((c) => {
                 const count = categoryCounts[c] || 0;
-                const isActive = activeCategory === c;
+                const isActive = activeCats.includes(c);
                 return (
                   <button
                     key={c}
@@ -249,7 +263,7 @@ export default function Blog() {
                     className={`blog-pill${isActive ? ' is-active' : ''}`}
                     aria-pressed={isActive}
                     disabled={count === 0 && !isActive}
-                    onClick={() => setFilter('category', isActive ? '' : c)}
+                    onClick={() => toggleCategory(c)}
                   >
                     {c} <span className="blog-pill__count">{count}</span>
                   </button>
@@ -278,13 +292,18 @@ export default function Blog() {
                             <button
                               type="button"
                               className="blog-more__item"
-                              disabled={count === 0}
-                              onClick={() => {
-                                setFilter('category', c);
-                                setMoreOpen(false);
-                              }}
+                              disabled={count === 0 && !activeCats.includes(c)}
+                              aria-pressed={activeCats.includes(c)}
+                              onClick={() => toggleCategory(c)}
                             >
-                              <span>{c}</span>
+                              <span className="blog-more__label">
+                                {activeCats.includes(c) && (
+                                  <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                                    <path d="M2.5 7.5l3 3 6-7" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+                                  </svg>
+                                )}
+                                {c}
+                              </span>
                               <span className="blog-pill__count">{count}</span>
                             </button>
                           </li>

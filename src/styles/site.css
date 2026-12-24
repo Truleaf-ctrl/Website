@@ -4025,3 +4025,6 @@ h1, h2, h3, p { margin: 0; }
 .blog-more__item:hover:not(:disabled) { background: var(--color-neutral-1); }
 .blog-more__item:disabled { opacity: 0.45; cursor: not-allowed; }
 .blog-more__item:focus-visible { outline: 2px solid var(--color-brand-accent); outline-offset: -2px; }
+
+.blog-more__label { display: inline-flex; align-items: center; gap: 8px; }
+.blog-more__item[aria-pressed="true"] { color: var(--color-action-primary); font-weight: 600; }
