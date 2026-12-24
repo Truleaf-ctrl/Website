@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import Pagination, { scrollToList, usePageParam } from '../components/Pagination';
 import Nav from '../components/Nav';
@@ -13,8 +13,7 @@ import { SEO } from '../lib/seoPages';
 
 // 15 = five full rows of the three-column grid
 const BLOG_PAGE_SIZE = 15;
-// more categories than this: the rest go into a "More" menu (all pills show in a scrolling row on phones)
-const MAX_VISIBLE_PILLS = 5;
+const PILL_GAP = 8;
 
 export default function Blog() {
   usePage({
@@ -62,15 +61,51 @@ export default function Blog() {
       document.removeEventListener('keydown', onKey);
     };
   }, [moreOpen]);
+  // Pills never wrap: as many as fit on one line stay, the rest go into "More"
+  // (on phones every pill stays in a sideways-scrolling row). Widths are measured from a hidden copy of the row.
+  const pillsRef = useRef(null);
+  const measureRef = useRef(null);
+  const [fitCount, setFitCount] = useState(null);
+  const measureKey = categories.join('|');
+  const recompute = () => {
+    const box = pillsRef.current;
+    const row = measureRef.current;
+    if (!box || !row || narrow) return;
+    const w = Array.from(row.children).map((el) => el.offsetWidth);
+    if (w.length < 2) return;
+    const room = box.clientWidth;
+    const allW = w[0];
+    const moreW = w[w.length - 1];
+    const catW = w.slice(1, -1);
+    const total = allW + catW.reduce((a, b) => a + b + PILL_GAP, 0);
+    if (total <= room) return setFitCount(catW.length);
+    let k = 0;
+    let used = allW + PILL_GAP + moreW;
+    while (k < catW.length && used + catW[k] + PILL_GAP <= room) {
+      used += catW[k] + PILL_GAP;
+      k += 1;
+    }
+    setFitCount(Math.max(k, 1));
+  };
+  useLayoutEffect(() => {
+    recompute();
+    const box = pillsRef.current;
+    if (!box || typeof ResizeObserver === 'undefined') return undefined;
+    const ro = new ResizeObserver(recompute);
+    ro.observe(box);
+    return () => ro.disconnect();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [measureKey, narrow, posts.length, query]);
   const visibleCategories = useMemo(() => {
-    if (narrow || categories.length <= MAX_VISIBLE_PILLS) return categories;
-    const head = categories.slice(0, MAX_VISIBLE_PILLS);
+    const max = fitCount == null ? categories.length : fitCount;
+    if (narrow || categories.length <= max) return categories;
+    const head = categories.slice(0, max);
     // a category picked from the menu takes the last visible slot so the selection is never hidden
     if (activeCategory && categories.includes(activeCategory) && !head.includes(activeCategory)) {
-      head[MAX_VISIBLE_PILLS - 1] = activeCategory;
+      head[max - 1] = activeCategory;
     }
     return head;
-  }, [categories, narrow, activeCategory]);
+  }, [categories, narrow, activeCategory, fitCount]);
   const moreCategories = categories.filter((c) => !visibleCategories.includes(c));
 
   // search narrows the list first; each pill's count then reflects that search
@@ -187,7 +222,15 @@ export default function Blog() {
             )}
           </form>
           {categories.length > 0 && (
-            <div className="blog-pills" role="group" aria-label="Filter by category">
+            <div className="blog-pills-wrap">
+            <div className="blog-pills-measure" ref={measureRef} aria-hidden="true">
+              <span className="blog-pill">All <span className="blog-pill__count">{searchMatches.length}</span></span>
+              {categories.map((c) => (
+                <span key={c} className="blog-pill">{c} <span className="blog-pill__count">{categoryCounts[c] || 0}</span></span>
+              ))}
+              <span className="blog-pill blog-pill--more">More <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" /></span>
+            </div>
+            <div className="blog-pills" role="group" aria-label="Filter by category" ref={pillsRef}>
               <button
                 type="button"
                 className={`blog-pill${activeCategory ? '' : ' is-active'}`}
@@ -251,6 +294,7 @@ export default function Blog() {
                   )}
                 </div>
               )}
+            </div>
             </div>
           )}
           <p className="blog-toolbar__count" role="status" aria-live="polite">
