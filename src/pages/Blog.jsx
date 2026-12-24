@@ -124,6 +124,8 @@ export default function Blog() {
     return head;
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [categories, narrow, fitCount]);
+  // phones: the button that opens the bottom sheet reads "Filters"
+  const moreLabel = narrow ? 'Filters' : 'More';
   const moreCategories = categories.filter((c) => !visibleCategories.includes(c));
   // selections made inside the menu: shown on the More button so they are never invisible
   const moreSelected = moreCategories.filter((c) => activeCats.includes(c)).length;
@@ -265,7 +267,7 @@ export default function Blog() {
               {categories.map((c) => (
                 <span key={c} className="blog-pill">{c} <span className="blog-pill__count">{categoryCounts[c] || 0}</span></span>
               ))}
-              <span className="blog-pill blog-pill--more has-selection">More <span className="blog-pill__count blog-pill__count--sel">{categories.length}</span><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" /></span>
+              <span className="blog-pill blog-pill--more has-selection">{moreLabel} <span className="blog-pill__count blog-pill__count--sel">{categories.length}</span><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" /></span>
             </div>
             <div className="blog-pills" role="group" aria-label="Filter by category" ref={pillsRef}>
               <button
@@ -301,7 +303,7 @@ export default function Blog() {
                     aria-expanded={moreOpen}
                     onClick={() => setMoreOpen((o) => !o)}
                   >
-                    More
+                    {moreLabel}
                     {moreSelected > 0 && <span className="blog-pill__count blog-pill__count--sel">{moreSelected}</span>}
                     <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
                       <path d="M2.5 4.5L6 8l3.5-3.5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
@@ -328,12 +330,12 @@ export default function Blog() {
                     </div>
                   )}
                   {moreOpen && narrow && createPortal(
-                    <div className="blog-sheet" role="dialog" aria-modal="true" aria-label="More categories">
+                    <div className="blog-sheet" role="dialog" aria-modal="true" aria-label="Filters">
                       <button type="button" className="blog-sheet__backdrop" aria-label="Close" onClick={() => setMoreOpen(false)} />
                       <div className="blog-sheet__panel">
                         <span className="blog-sheet__handle" aria-hidden="true" />
                         <div className="blog-sheet__head">
-                          <h2 className="blog-sheet__title">More categories</h2>
+                          <h2 className="blog-sheet__title">Filters</h2>
                           <button type="button" className="blog-sheet__close" aria-label="Close" onClick={() => setMoreOpen(false)}>
                             <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
                               <path d="M2 2l10 10M12 2L2 12" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
