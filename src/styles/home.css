@@ -475,3 +475,4 @@
     .audience-or{ position:relative; left:auto; top:auto; transform:none; justify-self:center; margin:-24px 0; width:52px; height:52px; font-size:18px; border-width:5px; }
   }
   @media(prefers-reduced-motion:reduce){ .audience-card, .audience-card__media img, .audience-card__arrow{ transition:none; } .audience-card:hover{ transform:none; } .audience-card:hover .audience-card__media img, .audience-card:hover .audience-card__arrow{ transform:none; } }
+  .audience-card--buyer .audience-card__media img{ object-position:50% 100%; transform-origin:100% 100%; }

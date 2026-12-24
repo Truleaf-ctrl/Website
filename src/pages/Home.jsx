@@ -365,8 +365,8 @@ export default function Home() {
                 <img
                   loading="lazy"
                   decoding="async"
-                  src="/webimg/cta-packed-produce.webp"
-                  alt="Packed fresh vegetables ready for shipment"
+                  src="/webimg/buyer-sourcing.webp"
+                  alt="Canned coconut milk, sweet corn, tuna and pineapple on a kitchen counter"
                 />
               </div>
               <div className="audience-card__body">
