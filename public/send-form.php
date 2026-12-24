@@ -1,5 +1,5 @@
 <?php
-// Receives the contact, careers and retail-brief forms and emails them to info@truleaf.in.
+// Receives the contact (buyer / manufacturer), careers and retail-brief forms and emails them to info@truleaf.in.
 // Upload this file next to the .html files on Hostinger (public_html).
 
 const TO_ADDRESS   = 'info@truleaf.in';
@@ -44,6 +44,8 @@ if ($name === '' || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
 
 $labels = [
     'contact' => 'Contact enquiry',
+    'buyer'   => 'Buyer enquiry',
+    'manufacturer' => 'Manufacturer enquiry',
     'careers' => 'Careers application',
     'brief'   => 'Retail brief',
 ];
@@ -58,6 +60,16 @@ if ($type === 'careers') {
         'Link'      => field('link', 300),
         'Role'      => field('role', 120),
         'Note'      => field('note'),
+    ];
+} elseif ($type === 'manufacturer') {
+    $phone = trim(field('phoneCode', 12) . ' ' . field('phone', 40));
+    $rows += [
+        'Phone'          => $phone,
+        'Country'        => field('country', 80),
+        'Company'        => field('company', 160),
+        'Makes'          => field('product', 200),
+        'Certifications' => field('certifications', 200),
+        'Message'        => field('message'),
     ];
 } else {
     $phone = trim(field('phoneCode', 12) . ' ' . field('phone', 40));

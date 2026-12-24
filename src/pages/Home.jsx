@@ -254,14 +254,14 @@ export default function Home() {
               </p>
               <div className="sourcing-stats">
                 <div className="s-stat">
-                  <b className="counter" data-target="100" data-suffix="+">
-                    100+
+                  <b className="counter" data-target="40" data-suffix="+">
+                    40+
                   </b>
-                  <span>Farm clusters</span>
+                  <span>Processor clusters</span>
                 </div>
                 <div className="s-stat">
-                  <b className="counter" data-target="24" data-suffix="+">
-                    24+
+                  <b className="counter" data-target="30" data-suffix="+">
+                    30+
                   </b>
                   <span>Products</span>
                 </div>
@@ -301,7 +301,7 @@ export default function Home() {
         <div className="mission-inner">
           <MissionTitle split={splitWords} />
           <p className="mission-lede" id="missionLede">
-            Every lot we export is traced to its farm cluster and backed by organic certification and export documents,
+            Every lot we export is traced to its producer and backed by organic certification and export documents,
             so your buyers and auditors can check it.
           </p>
           <Link to="/about" className="btn btn-outline mission-cta">
@@ -315,10 +315,10 @@ export default function Home() {
           <div className="mission-card mission-card--stat">
             <h3 className="mission-card-title">Traceable by design</h3>
             <div className="mission-card-foot">
-              <b className="m-stat-num counter" data-target="100" data-suffix="+">
-                100+
+              <b className="m-stat-num counter" data-target="40" data-suffix="+">
+                40+
               </b>
-              <p>Farm clusters in our organic producer network, each traceable from farm to port</p>
+              <p>Processor clusters in our organic network, each traceable from source to port</p>
             </div>
           </div>
           <div className="mission-card mission-card--photo">
@@ -345,8 +345,78 @@ export default function Home() {
               <span className="mission-badge">
                 <img loading="lazy" decoding="async" src="/assets/icons/mission-globe.svg" alt="" />
               </span>
-              <span>USDA Organic, EU Organic and ISO 22000:2018 certified</span>
+              <span>BRC GS Food, IFS Food, FSSC 22000, USDA, EU, NPOP Organic, BSCI amfori</span>
             </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="audience" id="audience" aria-labelledby="audienceTitle">
+        <div className="audience-inner">
+          <div className="audience-head">
+            <h2 className="section-head-title" id="audienceTitle">
+              Are you buying or <em>making?</em>
+            </h2>
+            <p>Choose the side that fits and we&apos;ll take you to the right form.</p>
+          </div>
+          <div className="audience-cards">
+            <Link to="/contact?type=buyer" className="audience-card audience-card--buyer">
+              <div className="audience-card__media">
+                <img
+                  loading="lazy"
+                  decoding="async"
+                  src="/webimg/cta-packed-produce.webp"
+                  alt="Packed fresh vegetables ready for shipment"
+                />
+              </div>
+              <div className="audience-card__body">
+                <span className="audience-card__tag">I&apos;m a buyer</span>
+                <h3>I&apos;m sourcing products</h3>
+                <p>
+                  Industry, retail or private label: tell us what you need and our sourcing team will come back with
+                  availability, specs and a quote.
+                </p>
+                <span className="audience-card__cta">
+                  Talk to our sourcing team
+                  <span className="audience-card__arrow" aria-hidden="true">
+                    <svg viewBox="0 0 16 16" fill="none">
+                      <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
+                    </svg>
+                  </span>
+                </span>
+              </div>
+            </Link>
+
+            <span className="audience-or" aria-hidden="true">
+              or
+            </span>
+
+            <Link to="/contact?type=manufacturer" className="audience-card audience-card--manufacturer">
+              <div className="audience-card__media">
+                <img
+                  loading="lazy"
+                  decoding="async"
+                  src="/webimg/harvest.webp"
+                  alt="Hands passing a crate of freshly harvested produce"
+                />
+              </div>
+              <div className="audience-card__body">
+                <span className="audience-card__tag">I&apos;m a manufacturer</span>
+                <h3>I make products</h3>
+                <p>
+                  Tell us what you make, your certifications and the markets you serve, and our team will be in touch
+                  to explore working together.
+                </p>
+                <span className="audience-card__cta">
+                  Tell us about your business
+                  <span className="audience-card__arrow" aria-hidden="true">
+                    <svg viewBox="0 0 16 16" fill="none">
+                      <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
+                    </svg>
+                  </span>
+                </span>
+              </div>
+            </Link>
           </div>
         </div>
       </section>
@@ -403,7 +473,7 @@ export default function Home() {
                 alt="Hands passing a wooden crate of freshly harvested aubergines in the field"
               />
               <div className="cap-stat">
-                <span className="cap-stat-num">24+</span>
+                <span className="cap-stat-num">30+</span>
                 <span className="cap-stat-label">Products Sourced</span>
               </div>
             </div>

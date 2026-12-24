@@ -101,6 +101,7 @@ export default function SearchBox({ defaultValue = '', inputId, placeholder, ari
   const seq = useRef(0);
   const timer = useRef(null);
   const optionRefs = useRef([]);
+  const inputRef = useRef(null);
 
   useEffect(() => setValue(defaultValue), [defaultValue]);
   useEffect(() => () => clearTimeout(timer.current), []);
@@ -272,6 +273,7 @@ export default function SearchBox({ defaultValue = '', inputId, placeholder, ari
           type="search"
           name="q"
           id={inputId}
+          ref={inputRef}
           className="catalogue-search__input"
           placeholder={placeholder}
           aria-label={ariaLabel}
@@ -293,6 +295,22 @@ export default function SearchBox({ defaultValue = '', inputId, placeholder, ari
           onKeyDown={onKeyDown}
         />
       </div>
+      {value && (
+        <button
+          type="button"
+          className="blog-search__clear"
+          aria-label="Clear search"
+          onClick={() => {
+            setValue('');
+            close();
+            inputRef.current?.focus();
+          }}
+        >
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+            <path d="M2 2l10 10M12 2L2 12" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+          </svg>
+        </button>
+      )}
       <button type="submit" className="catalogue-search__submit" aria-label="Search">
         <img src="/assets/icons/arrow-right.svg" alt="" />
       </button>

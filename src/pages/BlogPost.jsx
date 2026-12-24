@@ -45,7 +45,7 @@ export default function BlogPost() {
   useEffect(() => {
     let alive = true;
     sanityFetch(
-      `*[_type=="post" && hidden != true] | order(date desc){title, excerpt, category, author, date, readTime, body, "slug": slug.current, "image": image.asset->url, "secondaryImage": secondaryImage.asset->url}`
+      `*[_type=="post" && hidden != true] | order(date desc){title, excerpt, "category": coalesce(blogCategory->title, category), author, date, readTime, body, "slug": slug.current, "image": image.asset->url, "secondaryImage": secondaryImage.asset->url}`
     )
       .then((result) => alive && setPosts(result || []))
       .catch((err) => console.error('Could not load blog post from Sanity', err));

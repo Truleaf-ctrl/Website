@@ -66,9 +66,15 @@ function ScrollProgress() {
 
 // ?page=N only changes which slice of a list is shown: it is not a new page, so it neither
 // remounts the page nor jumps to the top (the list scrolls itself into view instead).
-export const withoutPageParam = (search) => {
+// On /blog (search, category pills) and /contact (buyer/manufacturer toggle) these params are in-page state too.
+export const withoutPageParam = (search, pathname = '') => {
   const params = new URLSearchParams(search);
   params.delete('page');
+  if (pathname === '/contact') params.delete('type'); // buyer / manufacturer toggle
+  if (pathname === '/blog') {
+    params.delete('q');
+    params.delete('category');
+  }
   const qs = params.toString();
   return qs ? `?${qs}` : '';
 };
@@ -76,7 +82,7 @@ export const withoutPageParam = (search) => {
 // New page: start at the top, or at the #section the link points to.
 function ScrollManager() {
   const { pathname, search: fullSearch, hash } = useLocation();
-  const search = withoutPageParam(fullSearch);
+  const search = withoutPageParam(fullSearch, pathname);
   const navType = useNavigationType();
 
   // navType is read through a ref so it never re-triggers the effect by itself:
@@ -116,7 +122,7 @@ function ScrollManager() {
 export default function AppShell() {
   useSmoothScroll();
   const { pathname, search: fullSearch } = useLocation();
-  const search = withoutPageParam(fullSearch);
+  const search = withoutPageParam(fullSearch, pathname);
   return (
     <ProductOverlayProvider>
       <a className="skip-link" href="#main">

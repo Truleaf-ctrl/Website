@@ -34,9 +34,21 @@ export default defineType({
       validation: (Rule) => Rule.max(240),
     }),
     defineField({
-      name: 'category',
+      name: 'blogCategory',
       title: 'Category',
+      description: 'The filter this article appears under on the blog page. Add or change categories under "Blog category".',
+      type: 'reference',
+      to: [{ type: 'blogCategory' }],
+      // Pick from the existing list only; new categories are added under "Blog category".
+      options: { disableNew: true },
+    }),
+    defineField({
+      name: 'category',
+      title: 'Old category (text)',
+      description: 'Replaced by "Category" above. Shown only on articles that still have an old value; it is used until you pick a category.',
       type: 'string',
+      readOnly: true,
+      hidden: ({ document }) => !document?.category,
     }),
     defineField({
       name: 'author',
@@ -92,8 +104,14 @@ export default defineType({
   preview: {
     select: {
       title: 'title',
-      subtitle: 'category',
+      categoryTitle: 'blogCategory.title',
+      legacyCategory: 'category',
       media: 'image',
     },
+    prepare: ({ title, categoryTitle, legacyCategory, media }) => ({
+      title,
+      subtitle: categoryTitle || legacyCategory || '',
+      media,
+    }),
   },
 })

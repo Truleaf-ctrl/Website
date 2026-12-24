@@ -131,7 +131,7 @@ const posts = [
     secondaryImage: 'assets/images/overlay-organic-farm.png',
     body: [
       'Most buyers have been burned at least once by paperwork that looked complete but didn\'t hold up. A certificate without a traceable chain of custody is just a document — it tells you what someone claims happened, not what actually happened between the farm and the port.',
-      'That\'s the gap we built Truleaf to close. Every lot we export carries a record back to the specific farm cluster it came from: harvest date, processing facility, lab results, and every hand it passed through before it reached a container.',
+      'That\'s the gap we built Truleaf to close. Every lot we export carries a record back to the specific producer it came from: harvest date, processing facility, lab results, and every hand it passed through before it reached a container.',
       "Traceability isn't a feature we add on request — it's the operating condition for anything leaving our facilities. If a batch can't be traced, it doesn't ship, regardless of how good the product looks.",
       "For buyers, that changes the conversation. Instead of auditing us after something goes wrong, you can verify a shipment before it ever leaves origin — and that's what turns a one-off order into a long-term relationship.",
     ],
@@ -216,7 +216,7 @@ const posts = [
     secondaryImage: 'assets/images/overlay-organic-farm.png',
     body: [
       "A supplier who delivers a great shipment once and an inconsistent one the next time isn't actually cheaper, even if the per-unit price is lower. The hidden costs — reformulation, delayed production runs, failed QC batches — rarely show up on the original invoice.",
-      'Consistency comes from process, not luck: the same farm clusters, the same quality gates, the same testing protocol on every batch, regardless of order size or season.',
+      'Consistency comes from process, not luck: the same producers, the same quality gates, the same testing protocol on every batch, regardless of order size or season.',
       "We measure our own performance on shipment-to-shipment variance, not just average quality, because a buyer planning a production schedule needs to know what they're getting is predictable, not just that it's good on a good day.",
       'That discipline is also why we talk buyers out of orders we can\'t reliably fill at the quality level they need — a short-term "no" protects the long-term consistency the relationship depends on.',
     ],

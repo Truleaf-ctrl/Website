@@ -169,13 +169,13 @@ export function useHomeReveals() {
         stagger: 0.1,
         scrollTrigger: { trigger: '.sourcing-head', start: 'top 82%' },
       });
-      gsap.set('#sourcingFigure', { autoAlpha: 0, y: 40 });
+      // fade only: sliding the figure while the photo window below is also opening made the two moves fight
+      gsap.set('#sourcingFigure', { autoAlpha: 0 });
       gsap.to('#sourcingFigure', {
         autoAlpha: 1,
-        y: 0,
-        duration: 1,
-        ease: 'power3.out',
-        scrollTrigger: { trigger: '#sourcingFigure', start: 'top 80%' },
+        duration: 0.8,
+        ease: 'power2.out',
+        scrollTrigger: { trigger: '#sourcingFigure', start: 'top 92%' },
       });
       ScrollTrigger.create({
         trigger: '.sourcing-stats',
@@ -391,26 +391,27 @@ export function useHomeScenes() {
         scrollTrigger: { trigger: '.certs-row', start: 'top 85%', once: true },
       });
 
-      // 6a. Sourcing photo: opens up from a rounded inset window while the image eases out of a zoom
+      // 6a. Sourcing photo: settles from a slightly inset rounded window (top and sides only, so it never floats
+      // detached from the text above) while the image eases out of a gentle zoom
       const sMedia = document.querySelector('.sourcing-figure-media');
       if (sMedia) {
         gsap.fromTo(
           sMedia,
-          { clipPath: 'inset(14% 10% 14% 10% round 36px)' },
+          { clipPath: 'inset(6% 5% 0% 5% round 36px)' },
           {
             clipPath: 'inset(0% 0% 0% 0% round 36px)',
-            ease: 'none', // end on the frame's own corner radius
-            scrollTrigger: { trigger: '#sourcingFigure', start: 'top 100%', end: 'top 55%', scrub: 0.6 },
+            ease: 'power1.out', // end on the frame's own corner radius
+            scrollTrigger: { trigger: '#sourcingFigure', start: 'top 95%', end: 'top 60%', scrub: 0.6 },
           }
         );
         // end at 1.08, not 1: useMotion enlarges this image by 1.08 so its parallax shift never exposes the frame
         gsap.fromTo(
           sMedia.querySelector('img'),
-          { scale: 1.3 },
+          { scale: 1.15 },
           {
             scale: 1.08,
             ease: 'none',
-            scrollTrigger: { trigger: '#sourcingFigure', start: 'top 100%', end: 'top 55%', scrub: 0.6 },
+            scrollTrigger: { trigger: '#sourcingFigure', start: 'top 95%', end: 'top 60%', scrub: 0.6 },
           }
         );
       }

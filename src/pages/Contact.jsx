@@ -1,4 +1,5 @@
 import { useRef, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import Nav from '../components/Nav';
 import { CountryOptions, DialCodeOptions, useCountryPhone } from '../components/CountryFields';
 import Footer from '../components/Footer';
@@ -9,6 +10,20 @@ import { SITE_CSS } from '../styles/site';
 import { EMAIL_PATTERN, sendForm } from '../lib/forms';
 import { SEO } from '../lib/seoPages';
 
+// The page serves two audiences; ?type=buyer|manufacturer picks the form (buyer by default).
+const COPY = {
+  buyer: {
+    title: "Let's talk sourcing.",
+    body: 'Whether you need a quote, a sample, or want to discuss a bulk program, our sourcing team responds within one business day.',
+    cardTitle: 'Send us a message',
+  },
+  manufacturer: {
+    title: "Let's talk supply.",
+    body: 'Make food products and want to work with Truleaf? Tell us what you make and where you stand on certification, and our team responds within one business day.',
+    cardTitle: 'Tell us about your business',
+  },
+};
+
 export default function Contact() {
   usePage({
     title: SEO['/contact'].title,
@@ -18,6 +33,10 @@ export default function Contact() {
   });
   useReveal();
   useMotion();
+
+  const [params, setParams] = useSearchParams();
+  const type = params.get('type') === 'manufacturer' ? 'manufacturer' : 'buyer';
+  const copy = COPY[type];
 
   const formRef = useRef(null);
   const emailRef = useRef(null);
@@ -39,10 +58,19 @@ export default function Contact() {
     }
 
     setSending(true);
-    sendForm('contact', form).then((didSucceed) => {
+    sendForm(type, form).then((didSucceed) => {
       setSending(false);
       setPanel(didSucceed ? 'success' : 'error');
     });
+  };
+
+  const switchType = (next) => {
+    if (next === type) return;
+    const nextParams = new URLSearchParams(params);
+    nextParams.set('type', next);
+    setParams(nextParams, { replace: true });
+    setEmailError(false);
+    setPanel('form');
   };
 
   const sendAnother = () => {
@@ -62,11 +90,8 @@ export default function Contact() {
             <div className="contact__grid">
               <div className="contact-copy reveal">
                 <p className="contact-copy__eyebrow">Get in touch</p>
-                <h1 className="contact-copy__title">Let's talk sourcing.</h1>
-                <p className="contact-copy__body">
-                  Whether you need a quote, a sample, or want to discuss a bulk program, our sourcing team responds
-                  within one business day.
-                </p>
+                <h1 className="contact-copy__title">{copy.title}</h1>
+                <p className="contact-copy__body">{copy.body}</p>
 
                 <div className="contact-copy__list">
                   <div className="contact-copy__item">
@@ -92,15 +117,37 @@ export default function Contact() {
               </div>
 
               <div className="contact-card reveal" id="contactCard">
+                <div className="contact-toggle" role="tablist" aria-label="I am a">
+                  {[
+                    ['buyer', "I'm a buyer"],
+                    ['manufacturer', "I'm a manufacturer"],
+                  ].map(([value, label]) => (
+                    <button
+                      key={value}
+                      type="button"
+                      role="tab"
+                      id={`contactTab-${value}`}
+                      aria-selected={type === value}
+                      aria-controls="contactForm"
+                      className={`contact-toggle__btn${type === value ? ' is-active' : ''}`}
+                      onClick={() => switchType(value)}
+                    >
+                      {label}
+                    </button>
+                  ))}
+                </div>
                 <form
+                  key={type}
                   className="contact-card__panel"
                   id="contactForm"
+                  role="tabpanel"
+                  aria-labelledby={`contactTab-${type}`}
                   noValidate
                   ref={formRef}
                   onSubmit={onSubmit}
                   hidden={panel !== 'form'}
                 >
-                  <p className="contact-card__title">Send us a message</p>
+                  <p className="contact-card__title">{copy.cardTitle}</p>
                   <input
                     type="text"
                     name="website"
@@ -165,27 +212,63 @@ export default function Contact() {
                     </select>
                   </div>
 
-                  <div className="contact-field">
-                    <label htmlFor="contactProduct">Product of interest</label>
-                    <select id="contactProduct" name="product" required defaultValue="">
-                      <option value="">Select a product</option>
-                      <option value="Coconut Milk">Coconut Milk</option>
-                      <option value="Coconut Cream">Coconut Cream</option>
-                      <option value="Desiccated Coconut">Desiccated Coconut</option>
-                      <option value="Extra Virgin Coconut Oil">Extra Virgin Coconut Oil</option>
-                      <option value="Other">Other</option>
-                    </select>
-                  </div>
+                  {type === 'buyer' ? (
+                    <>
+                      <div className="contact-field">
+                        <label htmlFor="contactProduct">Product of interest</label>
+                        <select id="contactProduct" name="product" required defaultValue="">
+                          <option value="">Select a product</option>
+                          <option value="Coconut Milk">Coconut Milk</option>
+                          <option value="Coconut Cream">Coconut Cream</option>
+                          <option value="Desiccated Coconut">Desiccated Coconut</option>
+                          <option value="Extra Virgin Coconut Oil">Extra Virgin Coconut Oil</option>
+                          <option value="Other">Other</option>
+                        </select>
+                      </div>
 
-                  <div className="contact-field contact-field--grow">
-                    <label htmlFor="contactMessage">Message</label>
-                    <textarea
-                      id="contactMessage"
-                      name="message"
-                      placeholder="Tell us what you're sourcing..."
-                      required
-                    ></textarea>
-                  </div>
+                      <div className="contact-field contact-field--grow">
+                        <label htmlFor="contactMessage">Message</label>
+                        <textarea
+                          id="contactMessage"
+                          name="message"
+                          placeholder="Tell us what you're sourcing..."
+                          required
+                        ></textarea>
+                      </div>
+                    </>
+                  ) : (
+                    <>
+                      <div className="contact-field">
+                        <label htmlFor="contactCompany">Company name</label>
+                        <input type="text" id="contactCompany" name="company" placeholder="Your company" required />
+                      </div>
+
+                      <div className="contact-field">
+                        <label htmlFor="contactMake">What do you make?</label>
+                        <input
+                          type="text"
+                          id="contactMake"
+                          name="product"
+                          placeholder="e.g. coconut oil, spice blends, juices"
+                          required
+                        />
+                      </div>
+
+                      <div className="contact-field">
+                        <label htmlFor="contactCerts">Certifications (optional)</label>
+                        <input type="text" id="contactCerts" name="certifications" placeholder="e.g. USDA Organic, India Organic" />
+                      </div>
+
+                      <div className="contact-field contact-field--grow">
+                        <label htmlFor="contactMessage">Anything else we should know? (optional)</label>
+                        <textarea
+                          id="contactMessage"
+                          name="message"
+                          placeholder="Capacity, markets you serve, what you are looking for..."
+                        ></textarea>
+                      </div>
+                    </>
+                  )}
 
                   <button type="submit" className="btn btn--primary contact-card__submit" disabled={sending}>
                     {sending ? 'Sending...' : 'Send Message'}
