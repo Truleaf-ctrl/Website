@@ -365,7 +365,7 @@ export default function Home() {
                 <img
                   loading="lazy"
                   decoding="async"
-                  src="/webimg/cta-packed-produce.webp"
+                  src="/webimg/buyer-sourcing.webp"
                   alt="Packed fresh vegetables ready for shipment"
                 />
               </div>
