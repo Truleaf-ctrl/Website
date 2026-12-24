@@ -124,8 +124,8 @@ export default function Blog() {
     return head;
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [categories, narrow, fitCount]);
-  // phones: the button that opens the bottom sheet reads "Filters"
-  const moreLabel = narrow ? 'Filters' : 'More';
+  // desktop: the overflow button reads "More filters" (phones use the filter icon button instead)
+  const moreLabel = 'More filters';
   const moreCategories = categories.filter((c) => !visibleCategories.includes(c));
   // selections made inside the menu: shown on the More button so they are never invisible
   const moreSelected = moreCategories.filter((c) => activeCats.includes(c)).length;
