@@ -4058,3 +4058,20 @@ h1, h2, h3, p { margin: 0; }
 @media (max-width: 640px) {
   .blog-toolbar { margin-bottom: 24px; gap: 14px 16px; }
 }
+
+/* phones: a filter button sits on the same line as the search bar (the pill row is replaced by the bottom sheet) */
+.blog-filter-btn {
+  position: relative; flex: none; width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--color-neutral-2);
+  background: #fff; color: var(--color-text-primary); display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
+  transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+}
+.blog-filter-btn:hover { border-color: var(--color-neutral-4); }
+.blog-filter-btn.has-selection { background: var(--color-action-primary); border-color: var(--color-action-primary); color: var(--color-action-on-primary); }
+.blog-filter-btn__badge {
+  position: absolute; top: -4px; right: -4px; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 999px;
+  background: #fff; color: var(--color-action-primary); border: 1.5px solid var(--color-action-primary);
+  font: 600 12px/17px var(--font-ui); text-align: center;
+}
+@media (max-width: 640px) {
+  .blog-search { flex: 1 1 0; min-width: 0; }
+}

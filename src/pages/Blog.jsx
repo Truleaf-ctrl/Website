@@ -206,6 +206,53 @@ export default function Blog() {
     };
   }, []);
 
+  // phones: one filter button beside the search opens a bottom sheet with every category
+  const sheet = moreOpen && narrow && createPortal(
+    <div className="blog-sheet" role="dialog" aria-modal="true" aria-label="Filters">
+      <button type="button" className="blog-sheet__backdrop" aria-label="Close" onClick={() => setMoreOpen(false)} />
+      <div className="blog-sheet__panel">
+        <span className="blog-sheet__handle" aria-hidden="true" />
+        <div className="blog-sheet__head">
+          <h2 className="blog-sheet__title">Filters</h2>
+          <button type="button" className="blog-sheet__close" aria-label="Close" onClick={() => setMoreOpen(false)}>
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+              <path d="M2 2l10 10M12 2L2 12" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+            </svg>
+          </button>
+        </div>
+        <div className="blog-sheet__pills">
+          {categories.map((c) => {
+            const count = categoryCounts[c] || 0;
+            const isActive = activeCats.includes(c);
+            return (
+              <button
+                key={c}
+                type="button"
+                className={`blog-pill${isActive ? ' is-active' : ''}`}
+                aria-pressed={isActive}
+                disabled={count === 0 && !isActive}
+                onClick={() => toggleCategory(c)}
+              >
+                {c} <span className="blog-pill__count">{count}</span>
+              </button>
+            );
+          })}
+        </div>
+        <div className="blog-sheet__foot">
+          {activeCats.length > 0 && (
+            <button type="button" className="blog-sheet__clear" onClick={clearCategories}>
+              Clear
+            </button>
+          )}
+          <button type="button" className="blog-sheet__done" onClick={() => setMoreOpen(false)}>
+            Show {filtered.length} {filtered.length === 1 ? 'article' : 'articles'}
+          </button>
+        </div>
+      </div>
+    </div>,
+    document.body
+  );
+
   return (
     <>
       <header className="about-hero">
@@ -259,7 +306,22 @@ export default function Blog() {
               </button>
             )}
           </form>
-          {categories.length > 0 && (
+          {narrow && categories.length > 0 && (
+            <button
+              type="button"
+              className={`blog-filter-btn${activeCats.length ? ' has-selection' : ''}`}
+              aria-label={activeCats.length ? `Filters, ${activeCats.length} selected` : 'Filters'}
+              aria-haspopup="dialog"
+              aria-expanded={moreOpen}
+              onClick={() => setMoreOpen(true)}
+            >
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M3 5.5h14M6 10h8M8.5 14.5h3" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+              </svg>
+              {activeCats.length > 0 && <span className="blog-filter-btn__badge">{activeCats.length}</span>}
+            </button>
+          )}
+          {!narrow && categories.length > 0 && (
             <div className="blog-pills-wrap">
             <div className="blog-pills-measure" ref={measureRef} aria-hidden="true">
               <span className="blog-pill">All <span className="blog-pill__count">{searchMatches.length}</span></span>
@@ -328,56 +390,12 @@ export default function Blog() {
                       })}
                     </div>
                   )}
-                  {moreOpen && narrow && createPortal(
-                    <div className="blog-sheet" role="dialog" aria-modal="true" aria-label="Filters">
-                      <button type="button" className="blog-sheet__backdrop" aria-label="Close" onClick={() => setMoreOpen(false)} />
-                      <div className="blog-sheet__panel">
-                        <span className="blog-sheet__handle" aria-hidden="true" />
-                        <div className="blog-sheet__head">
-                          <h2 className="blog-sheet__title">Filters</h2>
-                          <button type="button" className="blog-sheet__close" aria-label="Close" onClick={() => setMoreOpen(false)}>
-                            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
-                              <path d="M2 2l10 10M12 2L2 12" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
-                            </svg>
-                          </button>
-                        </div>
-                        <div className="blog-sheet__pills">
-                          {moreCategories.map((c) => {
-                        const count = categoryCounts[c] || 0;
-                        const isActive = activeCats.includes(c);
-                        return (
-                          <button
-                            key={c}
-                            type="button"
-                            className={`blog-pill${isActive ? ' is-active' : ''}`}
-                            aria-pressed={isActive}
-                            disabled={count === 0 && !isActive}
-                            onClick={() => toggleCategory(c)}
-                          >
-                            {c} <span className="blog-pill__count">{count}</span>
-                          </button>
-                        );
-                      })}
-                        </div>
-                        <div className="blog-sheet__foot">
-                          {moreSelected > 0 && (
-                            <button type="button" className="blog-sheet__clear" onClick={clearMoreSelection}>
-                              Clear
-                            </button>
-                          )}
-                          <button type="button" className="blog-sheet__done" onClick={() => setMoreOpen(false)}>
-                            Show {filtered.length} {filtered.length === 1 ? 'article' : 'articles'}
-                          </button>
-                        </div>
-                      </div>
-                    </div>,
-                    document.body
-                  )}
                 </div>
               )}
             </div>
             </div>
           )}
+          {sheet}
           <p className="blog-toolbar__count" role="status" aria-live="polite">
             {posts.length > 0 && hasFilter && (
               <>
