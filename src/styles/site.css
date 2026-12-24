@@ -3946,7 +3946,9 @@ h1, h2, h3, p { margin: 0; }
 .blog-toolbar__clear {
   border: 0; background: none; padding: 0; cursor: pointer; font: 500 14px/1.2 var(--font-ui);
   color: var(--color-action-primary); text-decoration: underline; text-underline-offset: 3px;
+  flex: none; white-space: nowrap;
 }
+.blog-toolbar__count > span { min-width: 0; }
 .blog-toolbar__clear:hover { text-decoration-thickness: 2px; }
 .blog-empty { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 12px; padding: 56px 0 72px; }
 .blog-empty__icon {
