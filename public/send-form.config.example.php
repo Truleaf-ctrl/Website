@@ -1,5 +1,7 @@
 <?php
-// Copy this file to send-form.config.php ON THE SERVER (next to send-form.php) and fill it in.
+// Copy this file to send-form.config.php ON THE SERVER and fill it in. Best place: one folder ABOVE the website
+// files (outside public_html), so deploys never overwrite it and it cannot be opened from the web.
+// It also works next to send-form.php.
 // Do not commit the real file: it holds a password. It is listed in .gitignore.
 //
 // Zoho: create an app-specific password (Zoho Accounts > Security > App Passwords) for the sending mailbox.
