@@ -365,8 +365,8 @@ export default function Home() {
                 <img
                   loading="lazy"
                   decoding="async"
-                  src="/webimg/buyer-sourcing.webp"
-                  alt="Fresh produce moving through a stainless-steel processing line"
+                  src="/webimg/cta-packed-produce.webp"
+                  alt="Packed fresh vegetables ready for shipment"
                 />
               </div>
               <div className="audience-card__body">
@@ -396,8 +396,8 @@ export default function Home() {
                 <img
                   loading="lazy"
                   decoding="async"
-                  src="/webimg/harvest.webp"
-                  alt="Hands passing a crate of freshly harvested produce"
+                  src="/webimg/manufacturer-processing.webp"
+                  alt="Fresh produce moving through a stainless-steel processing line"
                 />
               </div>
               <div className="audience-card__body">
