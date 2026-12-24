@@ -4052,3 +4052,9 @@ h1, h2, h3, p { margin: 0; }
 @media (prefers-reduced-motion: reduce) {
   .blog-sheet__panel, .blog-sheet__backdrop { animation: none; }
 }
+
+/* no result line when nothing is filtered: don't leave an empty gap under the pills */
+.blog-toolbar__count:empty { display: none; }
+@media (max-width: 640px) {
+  .blog-toolbar { margin-bottom: 24px; gap: 14px 16px; }
+}
