@@ -3963,7 +3963,6 @@ h1, h2, h3, p { margin: 0; }
 .blog-empty__btn:hover { opacity: 0.88; }
 @media (max-width: 640px) {
   .blog-search { flex-basis: 100%; }
-  .blog-pills { flex-wrap: nowrap; overflow-x: auto; margin: 0 -16px; padding: 0 16px 4px; scrollbar-width: none; }
   .blog-pill { white-space: nowrap; flex-shrink: 0; }
 }
 
@@ -4021,3 +4020,33 @@ h1, h2, h3, p { margin: 0; }
 
 .blog-pill--more.has-selection { background: var(--color-action-primary); border-color: var(--color-action-primary); color: var(--color-action-on-primary); }
 .blog-pill--more.has-selection .blog-pill__count { background: rgba(255, 255, 255, 0.22); color: inherit; }
+
+/* phones: the "More" options open as a bottom sheet */
+.blog-sheet { position: fixed; inset: 0; z-index: 1000; display: flex; align-items: flex-end; }
+.blog-sheet__backdrop { position: absolute; inset: 0; border: 0; padding: 0; background: rgba(17, 17, 24, 0.45); animation: blogSheetFade 0.2s ease both; }
+.blog-sheet__panel {
+  position: relative; width: 100%; max-height: 80vh; overflow-y: auto; background: #fff; border-radius: 24px 24px 0 0;
+  padding: 10px 20px calc(20px + env(safe-area-inset-bottom)); animation: blogSheetUp 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.blog-sheet__handle { display: block; width: 40px; height: 4px; border-radius: 4px; background: var(--color-neutral-2); margin: 0 auto 14px; }
+.blog-sheet__head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+.blog-sheet__title { margin: 0; font: 600 18px/1.2 var(--font-ui); color: var(--color-text-primary); }
+.blog-sheet__close {
+  width: 36px; height: 36px; border-radius: 50%; border: 0; background: var(--color-neutral-1); color: var(--color-text-primary);
+  display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
+}
+.blog-sheet__pills { display: flex; flex-wrap: wrap; gap: 8px; }
+.blog-sheet__foot { display: flex; gap: 12px; margin-top: 24px; }
+.blog-sheet__clear {
+  flex: 0 0 auto; border: 1px solid var(--color-neutral-2); background: #fff; border-radius: 999px; padding: 14px 22px; cursor: pointer;
+  font: 500 15px/1 var(--font-ui); color: var(--color-text-primary);
+}
+.blog-sheet__done {
+  flex: 1; border: 0; border-radius: 999px; padding: 15px 22px; cursor: pointer; font: 500 15px/1 var(--font-ui);
+  background: var(--color-action-primary); color: var(--color-action-on-primary);
+}
+@keyframes blogSheetUp { from { transform: translateY(100%); } to { transform: none; } }
+@keyframes blogSheetFade { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .blog-sheet__panel, .blog-sheet__backdrop { animation: none; }
+}

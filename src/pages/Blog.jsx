@@ -1,4 +1,5 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { useSearchParams } from 'react-router-dom';
 import Pagination, { scrollToList, usePageParam } from '../components/Pagination';
 import Nav from '../components/Nav';
@@ -54,7 +55,8 @@ export default function Blog() {
   const moreRef = useRef(null);
   useEffect(() => {
     if (!moreOpen) return undefined;
-    const onDown = (e) => moreRef.current && !moreRef.current.contains(e.target) && setMoreOpen(false);
+    // on phones the options live in a bottom sheet with its own backdrop, so no outside-click handler there
+    const onDown = (e) => !narrow && moreRef.current && !moreRef.current.contains(e.target) && setMoreOpen(false);
     const onKey = (e) => e.key === 'Escape' && setMoreOpen(false);
     document.addEventListener('mousedown', onDown);
     document.addEventListener('keydown', onKey);
@@ -62,9 +64,18 @@ export default function Blog() {
       document.removeEventListener('mousedown', onDown);
       document.removeEventListener('keydown', onKey);
     };
-  }, [moreOpen]);
+  }, [moreOpen, narrow]);
+  // bottom sheet open: keep the page behind it from scrolling
+  useEffect(() => {
+    if (!(narrow && moreOpen)) return undefined;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = prev;
+    };
+  }, [narrow, moreOpen]);
   // Pills never wrap: as many as fit on one line stay, the rest go into "More"
-  // (on phones every pill stays in a sideways-scrolling row). Widths are measured from a hidden copy of the row.
+  // (on phones the rest open in a bottom sheet). Widths are measured from a hidden copy of the row.
   const pillsRef = useRef(null);
   const measureRef = useRef(null);
   const [fitCount, setFitCount] = useState(null);
@@ -72,7 +83,7 @@ export default function Blog() {
   const recompute = () => {
     const box = pillsRef.current;
     const row = measureRef.current;
-    if (!box || !row || narrow) return;
+    if (!box || !row) return;
     const w = Array.from(row.children).map((el) => el.offsetWidth);
     if (w.length < 2) return;
     const room = box.clientWidth;
@@ -100,7 +111,7 @@ export default function Blog() {
   }, [measureKey, narrow, posts.length, query]);
   const visibleCategories = useMemo(() => {
     const max = fitCount == null ? categories.length : fitCount;
-    if (narrow || categories.length <= max) return categories;
+    if (categories.length <= max) return categories;
     const head = categories.slice(0, max);
     return head;
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -150,6 +161,14 @@ export default function Blog() {
     setSearchParams(next);
   };
   const clearCategories = () => setFilter('category', '');
+  // un-select only what was picked inside the sheet, in one update
+  const clearMoreSelection = () => {
+    const next = new URLSearchParams(searchParams);
+    next.delete('page');
+    next.delete('category');
+    activeCats.filter((c) => !moreCategories.includes(c)).forEach((x) => next.append('category', x));
+    setSearchParams(next);
+  };
   const hasFilter = Boolean(query || activeCategory);
   const clearAll = () => setSearchParams(new URLSearchParams(), { replace: true });
   const searchInput = useRef(null);
@@ -280,7 +299,7 @@ export default function Blog() {
                       <path d="M2.5 4.5L6 8l3.5-3.5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
                     </svg>
                   </button>
-                  {moreOpen && (
+                  {moreOpen && !narrow && (
                     <div className="blog-more__menu" role="group" aria-label="More categories">
                       {moreCategories.map((c) => {
                         const count = categoryCounts[c] || 0;
@@ -299,6 +318,51 @@ export default function Blog() {
                         );
                       })}
                     </div>
+                  )}
+                  {moreOpen && narrow && createPortal(
+                    <div className="blog-sheet" role="dialog" aria-modal="true" aria-label="More categories">
+                      <button type="button" className="blog-sheet__backdrop" aria-label="Close" onClick={() => setMoreOpen(false)} />
+                      <div className="blog-sheet__panel">
+                        <span className="blog-sheet__handle" aria-hidden="true" />
+                        <div className="blog-sheet__head">
+                          <h2 className="blog-sheet__title">More categories</h2>
+                          <button type="button" className="blog-sheet__close" aria-label="Close" onClick={() => setMoreOpen(false)}>
+                            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                              <path d="M2 2l10 10M12 2L2 12" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+                            </svg>
+                          </button>
+                        </div>
+                        <div className="blog-sheet__pills">
+                          {moreCategories.map((c) => {
+                        const count = categoryCounts[c] || 0;
+                        const isActive = activeCats.includes(c);
+                        return (
+                          <button
+                            key={c}
+                            type="button"
+                            className={`blog-pill${isActive ? ' is-active' : ''}`}
+                            aria-pressed={isActive}
+                            disabled={count === 0 && !isActive}
+                            onClick={() => toggleCategory(c)}
+                          >
+                            {c} <span className="blog-pill__count">{count}</span>
+                          </button>
+                        );
+                      })}
+                        </div>
+                        <div className="blog-sheet__foot">
+                          {moreSelected > 0 && (
+                            <button type="button" className="blog-sheet__clear" onClick={clearMoreSelection}>
+                              Clear
+                            </button>
+                          )}
+                          <button type="button" className="blog-sheet__done" onClick={() => setMoreOpen(false)}>
+                            Show {filtered.length} {filtered.length === 1 ? 'article' : 'articles'}
+                          </button>
+                        </div>
+                      </div>
+                    </div>,
+                    document.body
                   )}
                 </div>
               )}
