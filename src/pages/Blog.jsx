@@ -281,32 +281,24 @@ export default function Blog() {
                     </svg>
                   </button>
                   {moreOpen && (
-                    <ul className="blog-more__menu">
+                    <div className="blog-more__menu" role="group" aria-label="More categories">
                       {moreCategories.map((c) => {
                         const count = categoryCounts[c] || 0;
+                        const isActive = activeCats.includes(c);
                         return (
-                          <li key={c}>
-                            <button
-                              type="button"
-                              className="blog-more__item"
-                              disabled={count === 0 && !activeCats.includes(c)}
-                              aria-pressed={activeCats.includes(c)}
-                              onClick={() => toggleCategory(c)}
-                            >
-                              <span className="blog-more__label">
-                                {activeCats.includes(c) && (
-                                  <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
-                                    <path d="M2.5 7.5l3 3 6-7" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-                                  </svg>
-                                )}
-                                {c}
-                              </span>
-                              <span className="blog-pill__count">{count}</span>
-                            </button>
-                          </li>
+                          <button
+                            key={c}
+                            type="button"
+                            className={`blog-pill${isActive ? ' is-active' : ''}`}
+                            aria-pressed={isActive}
+                            disabled={count === 0 && !isActive}
+                            onClick={() => toggleCategory(c)}
+                          >
+                            {c} <span className="blog-pill__count">{count}</span>
+                          </button>
                         );
                       })}
-                    </ul>
+                    </div>
                   )}
                 </div>
               )}
