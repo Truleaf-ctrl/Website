@@ -1,12 +1,58 @@
 <?php
 // Receives the contact (buyer / manufacturer), careers and retail-brief forms and emails them to info@truleaf.in.
 // Upload this file next to the .html files on Hostinger (public_html).
+//
+// Mail goes out through Zoho SMTP when send-form.config.php sits next to this file (see send-form.config.example.php;
+// that file holds the password, lives on the server only and is never committed). Without it, falls back to PHP mail().
 
 const TO_ADDRESS   = 'info@truleaf.in';
-const FROM_ADDRESS = 'no-reply@truleaf.in'; // must be a mailbox/domain on this Hostinger account, or mail may be rejected
+const FROM_ADDRESS = 'no-reply@truleaf.in'; // used by the mail() fallback; with Zoho SMTP the sender is the configured mailbox
 const MAX_UPLOAD   = 5 * 1024 * 1024;
 
 header('Content-Type: application/json; charset=utf-8');
+
+// Minimal SMTP client (no libraries needed): port 465 = SSL, port 587 = STARTTLS, anything else = plain (testing only).
+function smtp_expect($fp, array $ok): string {
+    $reply = '';
+    while (($line = fgets($fp, 1024)) !== false) {
+        $reply .= $line;
+        if (strlen($line) < 4 || $line[3] === ' ') break;
+    }
+    if (!in_array((int) substr($reply, 0, 3), $ok, true)) throw new RuntimeException('SMTP: ' . trim($reply));
+    return $reply;
+}
+function smtp_cmd($fp, string $cmd, array $ok): string {
+    fwrite($fp, $cmd . "\r\n");
+    return smtp_expect($fp, $ok);
+}
+function smtp_send(array $cfg, string $to, string $rawHeaders, string $rawBody): void {
+    $host = $cfg['host']; $port = (int) ($cfg['port'] ?? 465);
+    $fp = @stream_socket_client(($port === 465 ? 'ssl://' : 'tcp://') . $host . ':' . $port, $en, $es, 15);
+    if (!$fp) throw new RuntimeException('SMTP connect failed: ' . $es);
+    stream_set_timeout($fp, 20);
+    try {
+        smtp_expect($fp, [220]);
+        smtp_cmd($fp, 'EHLO truleaf.in', [250]);
+        if ($port === 587) {
+            smtp_cmd($fp, 'STARTTLS', [220]);
+            if (!stream_socket_enable_crypto($fp, true, STREAM_CRYPTO_METHOD_TLS_CLIENT)) throw new RuntimeException('SMTP: TLS failed');
+            smtp_cmd($fp, 'EHLO truleaf.in', [250]);
+        }
+        smtp_cmd($fp, 'AUTH LOGIN', [334]);
+        smtp_cmd($fp, base64_encode($cfg['user']), [334]);
+        smtp_cmd($fp, base64_encode($cfg['pass']), [235]);
+        smtp_cmd($fp, 'MAIL FROM:<' . ($cfg['from'] ?? $cfg['user']) . '>', [250]);
+        smtp_cmd($fp, 'RCPT TO:<' . $to . '>', [250, 251]);
+        smtp_cmd($fp, 'DATA', [354]);
+        $data = preg_replace('/\r?\n/', "\r\n", $rawHeaders . "\r\n\r\n" . $rawBody);
+        $data = preg_replace('/^\./m', '..', $data);
+        fwrite($fp, $data . "\r\n.\r\n");
+        smtp_expect($fp, [250]);
+        @smtp_cmd($fp, 'QUIT', [221]);
+    } finally {
+        fclose($fp);
+    }
+}
 
 function respond(int $status, array $body): void {
     http_response_code($status);
@@ -123,7 +169,27 @@ if ($attachment) {
     $message = $body;
 }
 
-$sent = mail(TO_ADDRESS, $encodedSubject, $message, $headers, '-f' . FROM_ADDRESS);
+$configFile = __DIR__ . '/send-form.config.php';
+$cfg = is_file($configFile) ? (include $configFile) : null;
+
+if (is_array($cfg) && !empty($cfg['host']) && !empty($cfg['user']) && !empty($cfg['pass'])) {
+    $from = $cfg['from'] ?? $cfg['user'];
+    $headers = str_replace('<' . FROM_ADDRESS . '>', '<' . $from . '>', $headers);
+    $full  = 'Date: ' . date('r') . "\r\n";
+    $full .= 'Message-ID: <' . bin2hex(random_bytes(8)) . '@truleaf.in>' . "\r\n";
+    $full .= 'To: ' . TO_ADDRESS . "\r\n";
+    $full .= 'Subject: ' . $encodedSubject . "\r\n";
+    $full .= rtrim($headers, "\r\n");
+    try {
+        smtp_send($cfg, TO_ADDRESS, $full, $message);
+        $sent = true;
+    } catch (Throwable $e) {
+        error_log('send-form SMTP error: ' . $e->getMessage());
+        $sent = false;
+    }
+} else {
+    $sent = mail(TO_ADDRESS, $encodedSubject, $message, $headers, '-f' . FROM_ADDRESS);
+}
 
 if (!$sent) {
     respond(500, ['ok' => false, 'error' => 'Could not send right now.']);

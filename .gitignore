@@ -5,3 +5,6 @@ studio/dist/
 .claude/
 .agents/
 *.docx
+
+public/send-form.config.php
+send-form.config.php
