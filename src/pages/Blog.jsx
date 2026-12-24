@@ -255,7 +255,7 @@ export default function Blog() {
 
   return (
     <>
-      <header className="about-hero">
+      <header className="about-hero blog-hero">
         <Nav />
 
         <div className="about-hero__content content-wrap reveal">

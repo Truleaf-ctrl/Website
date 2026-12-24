@@ -4075,3 +4075,9 @@ h1, h2, h3, p { margin: 0; }
 @media (max-width: 640px) {
   .blog-search { flex: 1 1 0; min-width: 0; }
 }
+
+/* blog on phones: tighter space above and below the banner image */
+@media (max-width: 640px) {
+  .about-hero.blog-hero { padding-bottom: 20px; }
+  .blog-grid.blog-grid--curtain { padding-top: 24px; }
+}
