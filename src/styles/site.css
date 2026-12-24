@@ -3919,7 +3919,7 @@ h1, h2, h3, p { margin: 0; }
   transition: background 0.2s ease, color 0.2s ease;
 }
 .blog-search__clear:hover { background: var(--color-neutral-2); color: var(--color-text-primary); }
-.blog-pills-wrap { position: relative; }
+.blog-pills-wrap { position: relative; flex: 1 1 280px; min-width: 0; }
 .blog-pills { display: flex; flex-wrap: nowrap; gap: 8px; }
 .blog-pills > .blog-pill, .blog-pills > .blog-more { flex: none; white-space: nowrap; }
 .blog-pills-measure { position: absolute; left: 0; top: 0; display: flex; gap: 8px; height: 0; overflow: hidden; visibility: hidden; pointer-events: none; white-space: nowrap; }
