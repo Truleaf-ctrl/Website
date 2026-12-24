@@ -324,7 +324,7 @@ export default function Blog() {
           {!narrow && categories.length > 0 && (
             <div className="blog-pills-wrap">
             <div className="blog-pills-measure" ref={measureRef} aria-hidden="true">
-              <span className="blog-pill">All <span className="blog-pill__count">{searchMatches.length}</span></span>
+              <span className="blog-pill">All</span>
               {categories.map((c) => (
                 <span key={c} className="blog-pill">{c} <span className="blog-pill__count">{categoryCounts[c] || 0}</span></span>
               ))}
@@ -337,7 +337,7 @@ export default function Blog() {
                 aria-pressed={!activeCategory}
                 onClick={clearCategories}
               >
-                All <span className="blog-pill__count">{searchMatches.length}</span>
+                All
               </button>
               {visibleCategories.map((c) => {
                 const count = categoryCounts[c] || 0;
