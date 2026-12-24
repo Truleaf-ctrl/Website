@@ -36,8 +36,8 @@ export default function Blog() {
   const categories = useMemo(() => {
     const counts = new Map();
     posts.forEach((p) => p.category && counts.set(p.category, (counts.get(p.category) || 0) + 1));
-    // only categories that actually have articles; keep the admin's order
-    if (managed && managed.length) return managed.filter((c) => counts.has(c));
+    // every category the admin has set up shows, in their order; ones with no articles yet appear greyed out (0)
+    if (managed && managed.length) return managed;
     // not set up in the CMS yet: fall back to whatever the posts use, most-used first
     return [...counts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).map(([name]) => name);
   }, [posts, managed]);
