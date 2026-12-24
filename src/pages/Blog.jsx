@@ -186,8 +186,7 @@ export default function Blog() {
   const clearLabel = query && activeCategory ? 'Clear all' : query ? 'Clear search' : activeCats.length > 1 ? 'Clear categories' : 'Clear category';
   const resultText = hasFilter
     ? `${filtered.length} ${filtered.length === 1 ? 'article' : 'articles'}` +
-      (query ? ` for “${query}”` : '') +
-      (activeCategory ? ` in ${activeCategory}` : '')
+      (query ? ` for “${query}”` : '')
     : '';
   const toTop = () => scrollToList('blogGrid');
 
