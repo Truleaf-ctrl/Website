@@ -366,7 +366,7 @@ export default function Home() {
                   loading="lazy"
                   decoding="async"
                   src="/webimg/buyer-sourcing.webp"
-                  alt="Packed fresh vegetables ready for shipment"
+                  alt="Fresh produce moving through a stainless-steel processing line"
                 />
               </div>
               <div className="audience-card__body">
