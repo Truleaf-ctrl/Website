@@ -102,16 +102,12 @@ export default function Blog() {
     const max = fitCount == null ? categories.length : fitCount;
     if (narrow || categories.length <= max) return categories;
     const head = categories.slice(0, max);
-    // a category picked from the menu takes the last visible slot so the selection is never hidden
-    // selected categories hidden in the menu take the last visible slots so a selection is never hidden
-    const hidden = activeCats.filter((c) => categories.includes(c) && !head.includes(c));
-    hidden.slice(0, Math.max(max - 1, 0)).forEach((c, i) => {
-      head[max - 1 - i] = c;
-    });
     return head;
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [categories, narrow, activeCategory, fitCount]);
+  }, [categories, narrow, fitCount]);
   const moreCategories = categories.filter((c) => !visibleCategories.includes(c));
+  // selections made inside the menu: shown on the More button so they are never invisible
+  const moreSelected = moreCategories.filter((c) => activeCats.includes(c)).length;
 
   // search narrows the list first; each pill's count then reflects that search
   const searchMatches = useMemo(() => {
@@ -242,7 +238,7 @@ export default function Blog() {
               {categories.map((c) => (
                 <span key={c} className="blog-pill">{c} <span className="blog-pill__count">{categoryCounts[c] || 0}</span></span>
               ))}
-              <span className="blog-pill blog-pill--more">More <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" /></span>
+              <span className={`blog-pill blog-pill--more${moreSelected ? ' has-selection' : ''}`}>More <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" /></span>
             </div>
             <div className="blog-pills" role="group" aria-label="Filter by category" ref={pillsRef}>
               <button
@@ -273,12 +269,13 @@ export default function Blog() {
                 <div className="blog-more" ref={moreRef}>
                   <button
                     type="button"
-                    className="blog-pill blog-pill--more"
+                    className={`blog-pill blog-pill--more${moreSelected ? ' has-selection' : ''}`}
                     aria-haspopup="true"
                     aria-expanded={moreOpen}
                     onClick={() => setMoreOpen((o) => !o)}
                   >
                     More
+                    {moreSelected > 0 && <span className="blog-pill__count blog-pill__count--sel">{moreSelected}</span>}
                     <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
                       <path d="M2.5 4.5L6 8l3.5-3.5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
                     </svg>

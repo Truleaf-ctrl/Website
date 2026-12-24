@@ -4028,3 +4028,6 @@ h1, h2, h3, p { margin: 0; }
 
 .blog-more__label { display: inline-flex; align-items: center; gap: 8px; }
 .blog-more__item[aria-pressed="true"] { color: var(--color-action-primary); font-weight: 600; }
+
+.blog-pill--more.has-selection { background: var(--color-action-primary); border-color: var(--color-action-primary); color: var(--color-action-on-primary); }
+.blog-pill--more.has-selection .blog-pill__count { background: rgba(255, 255, 255, 0.22); color: inherit; }
