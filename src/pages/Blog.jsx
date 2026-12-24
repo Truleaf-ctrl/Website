@@ -86,7 +86,7 @@ export default function Blog() {
     if (!box || !row) return;
     const w = Array.from(row.children).map((el) => el.offsetWidth);
     if (w.length < 2) return;
-    const room = box.clientWidth;
+    const room = box.clientWidth - 4; // small safety margin so a pill never touches the edge
     const allW = w[0];
     const moreW = w[w.length - 1];
     const catW = w.slice(1, -1);
@@ -102,6 +102,7 @@ export default function Blog() {
   };
   useLayoutEffect(() => {
     recompute();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(recompute);
     const box = pillsRef.current;
     if (!box || typeof ResizeObserver === 'undefined') return undefined;
     const ro = new ResizeObserver(recompute);
@@ -257,7 +258,7 @@ export default function Blog() {
               {categories.map((c) => (
                 <span key={c} className="blog-pill">{c} <span className="blog-pill__count">{categoryCounts[c] || 0}</span></span>
               ))}
-              <span className={`blog-pill blog-pill--more${moreSelected ? ' has-selection' : ''}`}>More <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" /></span>
+              <span className="blog-pill blog-pill--more has-selection">More <span className="blog-pill__count blog-pill__count--sel">{categories.length}</span><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" /></span>
             </div>
             <div className="blog-pills" role="group" aria-label="Filter by category" ref={pillsRef}>
               <button
