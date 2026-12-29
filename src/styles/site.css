@@ -4082,17 +4082,20 @@ h1, h2, h3, p { margin: 0; }
   .blog-grid.blog-grid--curtain { padding-top: 24px; }
 }
 
-/* Blog email signup */
-.subscribe{padding:56px 0;background:var(--blue-1,#eef1fb)}
-.subscribe__inner{display:flex;align-items:center;justify-content:space-between;gap:32px;flex-wrap:wrap}
-.subscribe__title{margin:0 0 6px;font-size:28px;line-height:1.2}
-.subscribe__body{margin:0;color:#45454c}
-.subscribe__form{display:flex;gap:12px;flex-wrap:wrap;flex:1 1 380px;max-width:520px;position:relative}
-.subscribe__input{flex:1 1 220px;min-width:0;height:52px;padding:0 20px;border:1px solid #cfd3ea;border-radius:999px;background:#fff;font:inherit}
+/* Blog email signup: a card on the same sheet as the posts (z-index keeps it above the pinned banner) */
+.subscribe{position:relative;z-index:1;background:#f3f3f7;padding:0 clamp(16px,8vw,200px) 90px}
+.blog-related + .subscribe{padding-top:0}
+.subscribe__inner{display:flex;align-items:center;justify-content:space-between;gap:28px 48px;flex-wrap:wrap;
+  max-width:1100px;margin:0 auto;padding:44px 48px;border-radius:28px;background:#e6e9f8}
+.subscribe__title{margin:0 0 8px;font-size:30px;line-height:1.15;font-weight:600;color:#151517}
+.subscribe__body{margin:0;color:#45454c;font-size:16px}
+.subscribe__copy{flex:1 1 280px}
+.subscribe__form{display:flex;gap:10px;flex-wrap:wrap;flex:1 1 360px;max-width:480px;position:relative}
+.subscribe__input{flex:1 1 200px;min-width:0;height:52px;padding:0 22px;border:1px solid transparent;border-radius:999px;background:#fff;font:inherit;color:#151517}
 .subscribe__input:focus{outline:2px solid #272c7d;outline-offset:2px}
 .subscribe__btn{height:52px;padding:0 28px;border:0;border-radius:999px;background:#272c7d;color:#fff;font:inherit;cursor:pointer}
 .subscribe__btn:disabled{opacity:.6;cursor:default}
 .subscribe__hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
 .subscribe__error{flex:1 1 100%;margin:0;color:#b3261e;font-size:14px}
 .subscribe__done{margin:0;font-weight:600;color:#272c7d}
-@media (max-width:640px){.subscribe{padding:40px 0}.subscribe__title{font-size:24px}.subscribe__form{flex-basis:100%;max-width:none}.subscribe__btn{flex:1 1 100%}}
+@media (max-width:640px){.subscribe{padding-bottom:56px}.subscribe__inner{padding:28px 22px;border-radius:20px}.subscribe__title{font-size:24px}.subscribe__form{flex-basis:100%;max-width:none}.subscribe__btn{flex:1 1 100%}}

@@ -37,7 +37,7 @@ export default function SubscribeForm({ className = '' }) {
 
   return (
     <section className={`subscribe ${className}`.trim()} aria-labelledby="subscribeTitle">
-      <div className="content-wrap subscribe__inner">
+      <div className="subscribe__inner">
         <div className="subscribe__copy">
           <h2 className="subscribe__title" id="subscribeTitle">Get new articles by email</h2>
           <p className="subscribe__body">One email when we publish. No spam, unsubscribe any time.</p>
