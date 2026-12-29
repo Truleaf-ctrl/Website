@@ -366,7 +366,7 @@ export default function Home() {
                   loading="lazy"
                   decoding="async"
                   src="/webimg/buyer-sourcing.webp"
-                  alt="Tins of shredded coconut, rolled oats, flour and cane sugar on a kitchen counter"
+                  alt="Fresh produce, lentils, spices and a coconut laid out on a marble counter"
                 />
               </div>
               <div className="audience-card__body">
