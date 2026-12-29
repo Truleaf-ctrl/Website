@@ -4087,15 +4087,15 @@ h1, h2, h3, p { margin: 0; }
 .blog-related + .subscribe{padding-top:0}
 .subscribe__inner{display:flex;align-items:center;justify-content:space-between;gap:28px 48px;flex-wrap:wrap;
   max-width:1100px;margin:0 auto;padding:44px 48px;border-radius:28px;background:#e6e9f8}
-.subscribe__title{margin:0 0 8px;font-size:30px;line-height:1.15;font-weight:600;color:#151517}
-.subscribe__body{margin:0;color:#45454c;font-size:16px}
+.subscribe__title{margin:0 0 8px;font-family:var(--font-display);font-weight:400;font-size:clamp(24px,2.6vw,32px);line-height:1.28;letter-spacing:-0.6px;color:var(--color-text-primary)}
+.subscribe__body{margin:0;font-family:var(--font-body);color:var(--color-text-secondary);font-size:16px}
 .subscribe__copy{flex:1 1 280px}
 .subscribe__form{display:flex;gap:10px;flex-wrap:wrap;flex:1 1 360px;max-width:480px;position:relative}
-.subscribe__input{flex:1 1 200px;min-width:0;height:52px;padding:0 22px;border:1px solid transparent;border-radius:999px;background:#fff;font:inherit;color:#151517}
+.subscribe__input{flex:1 1 200px;min-width:0;height:52px;padding:0 22px;border:1px solid transparent;border-radius:999px;background:#fff;font:inherit;font-family:var(--font-ui);color:var(--color-text-primary)}
 .subscribe__input:focus{outline:2px solid #272c7d;outline-offset:2px}
-.subscribe__btn{height:52px;padding:0 28px;border:0;border-radius:999px;background:#272c7d;color:#fff;font:inherit;cursor:pointer}
+.subscribe__btn{height:52px;padding:0 28px;border:0;border-radius:999px;background:var(--color-action-primary);color:var(--color-action-on-primary);font:inherit;font-family:var(--font-ui);cursor:pointer}
 .subscribe__btn:disabled{opacity:.6;cursor:default}
 .subscribe__hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
 .subscribe__error{flex:1 1 100%;margin:0;color:#b3261e;font-size:14px}
 .subscribe__done{margin:0;font-weight:600;color:#272c7d}
-@media (max-width:640px){.subscribe{padding-bottom:56px}.subscribe__inner{padding:28px 22px;border-radius:20px}.subscribe__title{font-size:24px}.subscribe__form{flex-basis:100%;max-width:none}.subscribe__btn{flex:1 1 100%}}
+@media (max-width:640px){.subscribe{padding-bottom:56px}.subscribe__inner{padding:28px 22px;border-radius:20px}.subscribe__form{flex-basis:100%;max-width:none}.subscribe__btn{flex:1 1 100%}}
