@@ -4085,11 +4085,12 @@ h1, h2, h3, p { margin: 0; }
 /* Blog email signup: a card on the same sheet as the posts (z-index keeps it above the pinned banner) */
 .subscribe{position:relative;z-index:1;background:#f3f3f7;padding:0 clamp(16px,8vw,200px) 90px}
 .blog-related + .subscribe{padding-top:0}
-.subscribe__inner{display:flex;align-items:center;justify-content:space-between;gap:28px 48px;flex-wrap:wrap;
-  max-width:1100px;margin:0 auto;padding:44px 48px;border-radius:28px;background:#e6e9f8}
+.subscribe__inner{display:flex;align-items:flex-end;justify-content:space-between;gap:28px 48px;flex-wrap:wrap;
+  max-width:var(--content-width);width:100%;margin:0 auto;padding:44px 48px;border-radius:28px;background:#e6e9f8}
 .subscribe__title{margin:0 0 8px;font-family:var(--font-display);font-weight:400;font-size:clamp(24px,2.6vw,32px);line-height:1.28;letter-spacing:-0.6px;color:var(--color-text-primary)}
 .subscribe__body{margin:0;font-family:var(--font-body);color:var(--color-text-secondary);font-size:16px}
-.subscribe__copy{flex:1 1 280px}
+.subscribe__copy{flex:1 1 280px;display:flex;flex-direction:column;align-items:flex-start;gap:14px}
+.subscribe__icon{flex:none;display:flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:50%;border:1.5px solid var(--color-action-primary);background:transparent;color:var(--color-action-primary)}
 .subscribe__form{display:flex;gap:10px;flex-wrap:wrap;flex:1 1 360px;max-width:480px;position:relative}
 .subscribe__input{flex:1 1 200px;min-width:0;height:52px;padding:0 22px;border:1px solid transparent;border-radius:999px;background:#fff;font:inherit;font-family:var(--font-ui);color:var(--color-text-primary)}
 .subscribe__input:focus{outline:2px solid #272c7d;outline-offset:2px}

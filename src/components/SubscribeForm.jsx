@@ -39,8 +39,16 @@ export default function SubscribeForm({ className = '' }) {
     <section className={`subscribe ${className}`.trim()} aria-labelledby="subscribeTitle">
       <div className="subscribe__inner">
         <div className="subscribe__copy">
-          <h2 className="subscribe__title" id="subscribeTitle">Get new articles by email</h2>
-          <p className="subscribe__body">One email when we publish. No spam, unsubscribe any time.</p>
+          <span className="subscribe__icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+              <rect x="3" y="5" width="18" height="14" rx="3" />
+              <path d="m4 7.5 8 5.5 8-5.5" />
+            </svg>
+          </span>
+          <div>
+            <h2 className="subscribe__title" id="subscribeTitle">Get new articles by email</h2>
+            <p className="subscribe__body">One email when we publish. No spam, unsubscribe any time.</p>
+          </div>
         </div>
         {state === 'done' ? (
           <p className="subscribe__done" role="status">Check your inbox to confirm your subscription.</p>
