@@ -1,11 +1,11 @@
 <?php
-// Receives the contact (buyer / manufacturer), careers and retail-brief forms and emails them to info@truleaf.in.
+// Receives the contact (buyer / manufacturer), careers and retail-brief forms and emails them to charles.r@truleaf.in.
 // Upload this file next to the .html files on Hostinger (public_html).
 //
 // Mail goes out through Zoho SMTP when send-form.config.php sits next to this file or one folder above it (see send-form.config.example.php;
 // that file holds the password, lives on the server only and is never committed). Without it, falls back to PHP mail().
 
-const TO_ADDRESS   = 'info@truleaf.in';
+const TO_ADDRESS   = 'charles.r@truleaf.in';
 const FROM_ADDRESS = 'no-reply@truleaf.in'; // used by the mail() fallback; with Zoho SMTP the sender is the configured mailbox
 const MAX_UPLOAD   = 5 * 1024 * 1024;
 
