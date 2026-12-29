@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import Nav from '../components/Nav';
 import Footer from '../components/Footer';
+import SubscribeForm from '../components/SubscribeForm';
 import BlogCard from '../components/BlogCard';
 import ShareBar from '../components/ShareBar';
 import { InlineImage, portableTextNodes } from '../components/PortableText';
@@ -144,6 +145,8 @@ export default function BlogPost() {
           </div>
         </div>
       </section>
+
+      <SubscribeForm />
 
       </main>
 

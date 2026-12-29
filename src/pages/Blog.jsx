@@ -4,6 +4,7 @@ import { useSearchParams } from 'react-router-dom';
 import Pagination, { scrollToList, usePageParam } from '../components/Pagination';
 import Nav from '../components/Nav';
 import Footer from '../components/Footer';
+import SubscribeForm from '../components/SubscribeForm';
 import BlogCard from '../components/BlogCard';
 import usePage from '../hooks/usePage';
 import useReveal from '../hooks/useReveal';
@@ -437,6 +438,8 @@ export default function Blog() {
           <Pagination page={page} totalPages={totalPages} onNavigate={toTop} label="Blog pages" />
         </div>
       </section>
+
+      <SubscribeForm />
 
       </main>
 

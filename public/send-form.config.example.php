@@ -12,4 +12,7 @@ return [
     'user' => 'no-reply@truleaf.in',     // the Zoho mailbox that sends the form emails
     'pass' => 'APP-SPECIFIC-PASSWORD',
     'from' => 'no-reply@truleaf.in',     // must be the same mailbox (or an alias of it)
+    // Blog subscriptions (optional):
+    // 'site_url'   => 'https://truleaf.in',
+    // 'notify_key' => 'long-random-string',  // only needed to run notify-subscribers.php by URL instead of cron
 ];

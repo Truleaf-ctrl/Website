@@ -4081,3 +4081,18 @@ h1, h2, h3, p { margin: 0; }
   .about-hero.blog-hero { padding-bottom: 20px; }
   .blog-grid.blog-grid--curtain { padding-top: 24px; }
 }
+
+/* Blog email signup */
+.subscribe{padding:56px 0;background:var(--blue-1,#eef1fb)}
+.subscribe__inner{display:flex;align-items:center;justify-content:space-between;gap:32px;flex-wrap:wrap}
+.subscribe__title{margin:0 0 6px;font-size:28px;line-height:1.2}
+.subscribe__body{margin:0;color:#45454c}
+.subscribe__form{display:flex;gap:12px;flex-wrap:wrap;flex:1 1 380px;max-width:520px;position:relative}
+.subscribe__input{flex:1 1 220px;min-width:0;height:52px;padding:0 20px;border:1px solid #cfd3ea;border-radius:999px;background:#fff;font:inherit}
+.subscribe__input:focus{outline:2px solid #272c7d;outline-offset:2px}
+.subscribe__btn{height:52px;padding:0 28px;border:0;border-radius:999px;background:#272c7d;color:#fff;font:inherit;cursor:pointer}
+.subscribe__btn:disabled{opacity:.6;cursor:default}
+.subscribe__hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.subscribe__error{flex:1 1 100%;margin:0;color:#b3261e;font-size:14px}
+.subscribe__done{margin:0;font-weight:600;color:#272c7d}
+@media (max-width:640px){.subscribe{padding:40px 0}.subscribe__title{font-size:24px}.subscribe__form{flex-basis:100%;max-width:none}.subscribe__btn{flex:1 1 100%}}

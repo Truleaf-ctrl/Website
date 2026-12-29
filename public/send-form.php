@@ -11,48 +11,7 @@ const MAX_UPLOAD   = 5 * 1024 * 1024;
 
 header('Content-Type: application/json; charset=utf-8');
 
-// Minimal SMTP client (no libraries needed): port 465 = SSL, port 587 = STARTTLS, anything else = plain (testing only).
-function smtp_expect($fp, array $ok): string {
-    $reply = '';
-    while (($line = fgets($fp, 1024)) !== false) {
-        $reply .= $line;
-        if (strlen($line) < 4 || $line[3] === ' ') break;
-    }
-    if (!in_array((int) substr($reply, 0, 3), $ok, true)) throw new RuntimeException('SMTP: ' . trim($reply));
-    return $reply;
-}
-function smtp_cmd($fp, string $cmd, array $ok): string {
-    fwrite($fp, $cmd . "\r\n");
-    return smtp_expect($fp, $ok);
-}
-function smtp_send(array $cfg, string $to, string $rawHeaders, string $rawBody): void {
-    $host = $cfg['host']; $port = (int) ($cfg['port'] ?? 465);
-    $fp = @stream_socket_client(($port === 465 ? 'ssl://' : 'tcp://') . $host . ':' . $port, $en, $es, 15);
-    if (!$fp) throw new RuntimeException('SMTP connect failed: ' . $es);
-    stream_set_timeout($fp, 20);
-    try {
-        smtp_expect($fp, [220]);
-        smtp_cmd($fp, 'EHLO truleaf.in', [250]);
-        if ($port === 587) {
-            smtp_cmd($fp, 'STARTTLS', [220]);
-            if (!stream_socket_enable_crypto($fp, true, STREAM_CRYPTO_METHOD_TLS_CLIENT)) throw new RuntimeException('SMTP: TLS failed');
-            smtp_cmd($fp, 'EHLO truleaf.in', [250]);
-        }
-        smtp_cmd($fp, 'AUTH LOGIN', [334]);
-        smtp_cmd($fp, base64_encode($cfg['user']), [334]);
-        smtp_cmd($fp, base64_encode($cfg['pass']), [235]);
-        smtp_cmd($fp, 'MAIL FROM:<' . ($cfg['from'] ?? $cfg['user']) . '>', [250]);
-        smtp_cmd($fp, 'RCPT TO:<' . $to . '>', [250, 251]);
-        smtp_cmd($fp, 'DATA', [354]);
-        $data = preg_replace('/\r?\n/', "\r\n", $rawHeaders . "\r\n\r\n" . $rawBody);
-        $data = preg_replace('/^\./m', '..', $data);
-        fwrite($fp, $data . "\r\n.\r\n");
-        smtp_expect($fp, [250]);
-        @smtp_cmd($fp, 'QUIT', [221]);
-    } finally {
-        fclose($fp);
-    }
-}
+require __DIR__ . '/mail-lib.php';
 
 function respond(int $status, array $body): void {
     http_response_code($status);
@@ -169,14 +128,7 @@ if ($attachment) {
     $message = $body;
 }
 
-// look one folder above the website files first (survives deploys, not reachable from the web), then next to this file
-$cfg = null;
-foreach ([dirname(__DIR__) . '/send-form.config.php', __DIR__ . '/send-form.config.php'] as $configFile) {
-    if (is_file($configFile)) {
-        $cfg = include $configFile;
-        break;
-    }
-}
+$cfg = tl_config();
 
 if (is_array($cfg) && !empty($cfg['host']) && !empty($cfg['user']) && !empty($cfg['pass'])) {
     $from = $cfg['from'] ?? $cfg['user'];
