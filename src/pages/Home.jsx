@@ -57,7 +57,7 @@ const STRUCTURED_DATA = {
 
 const SLIDES = [
   { src: '/webimg/rice.webp', thumb: '/webimg/rice_t.webp', alt: 'Rice harvest close-up' },
-  { src: '/webimg/oranges.webp', thumb: '/webimg/oranges_t.webp', alt: 'Ripe oranges hanging on a tree in an orchard' },
+  { src: '/webimg/apples.webp', thumb: '/webimg/apples_t.webp', alt: 'A dew-covered apple hanging on a tree in an orchard' },
   { src: '/webimg/coconuts.webp', thumb: '/webimg/coconuts_t.webp', alt: 'A cluster of fresh green coconuts on the tree' },
 ];
 
